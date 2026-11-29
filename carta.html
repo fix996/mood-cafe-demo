@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#FEE8D4" />
+    <meta name="description" content="Explorá la carta de Mood por categoría o buscá tu próximo café, croissant o baguette. Propuesta web privada basada en el menú público." />
+    <title>La carta — Mood</title>
+    <link rel="icon" href="assets/mood-favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&family=Encode+Sans+Semi+Condensed:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="carta.css" />
+    <script src="menu-data.js" defer></script>
+    <script src="main.js" defer></script>
+    <script src="menu.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <div class="concept-banner">Propuesta privada no oficial · Carta publicada consultada el 29/11/2026</div>
+    <header class="site-header">
+      <div class="header-inner shell">
+        <a class="brand" href="index.html" aria-label="Mood, inicio"><img src="assets/mood-logo.svg" alt="Mood" width="4000" height="1472" /></a>
+        <nav class="desktop-nav" aria-label="Navegación principal">
+          <a href="index.html#experiencia">La experiencia</a>
+          <a href="index.html#favoritos">Favoritos</a>
+          <a href="carta.html" aria-current="page">La carta</a>
+          <a href="index.html#visita">Visitanos</a>
+        </nav>
+        <a class="header-cta" href="index.html#visita">Cómo encontrarnos</a>
+        <details class="mobile-menu">
+          <summary aria-label="Abrir menú"><span></span><span></span></summary>
+          <nav aria-label="Navegación móvil">
+            <a href="index.html#experiencia">La experiencia</a>
+            <a href="index.html#favoritos">Favoritos</a>
+            <a href="carta.html" aria-current="page">La carta</a>
+            <a href="index.html#visita">Visitanos</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <section class="menu-hero">
+        <div class="shell menu-hero-layout">
+          <div>
+            <p class="section-kicker">LA CARTA DE MOOD</p>
+            <h1>Elegí lo que<br /><em>te hace bien.</em></h1>
+            <p>Café, bebidas frías, panadería, dulces y combos. Todo en un mismo lugar para encontrarlo rápido.</p>
+          </div>
+          <div class="menu-hero-art" aria-hidden="true"><span>m.</span></div>
+        </div>
+      </section>
+
+      <section class="menu-browser shell" aria-label="Explorar la carta">
+        <div class="menu-tools">
+          <div class="menu-search-wrap">
+            <label for="menu-search">Buscá en toda la carta</label>
+            <div class="search-field">
+              <input id="menu-search" type="search" placeholder="Por ejemplo, croissant o pistacho" autocomplete="off" />
+              <button type="button" id="clear-search" aria-label="Borrar búsqueda" hidden>Limpiar</button>
+            </div>
+          </div>
+          <p class="price-note">Precios publicados por Mood el 29/11/2026. Confirmá valores y disponibilidad en el local.</p>
+        </div>
+        <div class="category-tabs" id="category-tabs" role="group" aria-label="Filtrar por categoría"></div>
+        <div class="menu-result-heading">
+          <div><p class="section-kicker">ENCONTRÁ TU MOOD</p><h2 id="result-title">Cafetería</h2></div>
+          <p id="result-count" aria-live="polite"></p>
+        </div>
+        <div id="menu-results" class="menu-results"></div>
+        <div id="empty-state" class="empty-state" hidden>
+          <h3>No encontramos esa opción.</h3>
+          <p>Probá con otra palabra o elegí una categoría.</p>
+          <button type="button" class="button button-brown" id="reset-search">Ver cafetería</button>
+        </div>
+        <div class="source-note">
+          <p>Esta carta es una transcripción de la publicada por Mood. Para consultar cambios recientes, mirá su menú original.</p>
+          <a class="underlined" href="https://menu-mood.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir menú publicado por Mood</a>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="product-dialog" class="product-dialog" aria-labelledby="dialog-title">
+      <button type="button" class="dialog-close" id="dialog-close" aria-label="Cerrar detalle">×</button>
+      <div id="dialog-image-wrap" class="dialog-image-wrap" hidden><img id="dialog-image" alt="" /></div>
+      <div class="dialog-body">
+        <p class="section-kicker" id="dialog-section"></p>
+        <h2 id="dialog-title"></h2>
+        <p id="dialog-description"></p>
+        <div id="dialog-prices" class="dialog-prices"></div>
+        <p class="dialog-note">Precio de referencia del menú publicado el 29/11/2026.</p>
+      </div>
+    </dialog>
+
+    <footer class="site-footer">
+      <div class="shell footer-main">
+        <a class="footer-brand" href="index.html" aria-label="Mood, volver al inicio"><img src="assets/mood-logo.svg" alt="Mood" width="4000" height="1472" loading="lazy" /></a>
+        <p>Café · Croissant · Baguette<br />Cruz del Eje, Córdoba.</p>
+        <div class="footer-links"><a href="index.html">Inicio</a><a href="index.html#visita">Visitanos</a><a href="https://www.instagram.com/moodcafecde/" target="_blank" rel="noopener noreferrer">Instagram</a></div>
+      </div>
+      <div class="shell footer-note"><span>Propuesta privada no oficial para Mood.</span><span>Carta, logo y fotos de productos consultados en el sitio público de Mood.</span></div>
+    </footer>
+  </body>
+</html>
