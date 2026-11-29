@@ -31,7 +31,7 @@ if (featuredGrid && typeof MOOD_MENU !== 'undefined') {
     price.className = 'featured-price';
     price.textContent = product.s ? `Desde ${money(product.s[0][1])}` : money(product.p);
     const description = document.createElement('p');
-    description.textContent = product.d || 'Encontralo en la carta completa.';
+    description.textContent = product.d || 'Descubrilo en la selección.';
     copy.append(label, heading, price, description);
     card.append(image, copy);
     featuredGrid.append(card);
