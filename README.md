@@ -1,44 +1,30 @@
-# Mood — propuesta web conceptual
+# Mood — propuesta web privada
 
-Demo no oficial para conversar con el equipo de Mood, una cafetería que el solicitante ubica en Cruz del Eje, Córdoba. Es una presentación visual, no un servicio operativo.
+Propuesta conceptual no oficial para Mood, cafetería de especialidad en Cruz del Eje. La web une una portada editorial con una carta navegable. No recibe pedidos, reservas, pagos ni datos personales.
+
+## Fuentes y alcance
+
+Se consultaron el 29/11/2026 el [menú público de Mood](https://menu-mood.vercel.app/) y su [Instagram](https://www.instagram.com/moodcafecde/). El menú publicado ya ofrecía búsqueda, categorías, precios, fotos de productos y datos de visita. Esta propuesta incorpora esa información en un sitio más amplio y adapta el recorrido a escritorio y celular. No se afirma una mejora cuantificada.
+
+La carta local contiene 115 productos en cinco categorías, transcritos del menú público en `dist/menu-data.js`. Los precios son una **captura fechada**, no datos sincronizados: revisar con Mood antes de mostrarla como web oficial. La dirección y los horarios también se tomaron del menú público. El botón de Maps abre una búsqueda de la dirección, no una ficha verificada.
+
+El logo, el ícono y seis fotos de productos proceden del menú público. La imagen de portada fue creada para esta presentación y está rotulada como ilustrativa. Se necesita autorización del negocio para usar sus materiales y aprobación de textos, precios y horarios antes de publicar una web oficial.
 
 ## Ver localmente
 
-Desde este directorio:
-
 ```powershell
-python -m http.server 8765 --directory dist
+python -m http.server 8765 --bind 127.0.0.1 --directory dist
 ```
 
-Abrir `http://localhost:8765/`. También se puede abrir `dist/index.html` directamente; el servidor facilita la prueba en navegador.
-
-## Qué incluye
-
-- Una página responsive con portada, esencia, momentos, espacio y datos de visita.
-- Navegación por secciones y menú móvil accesible.
-- Un botón de contacto de muestra que aclara que no hay canal conectado y no envía datos.
-- Dos imágenes generadas para esta presentación, rotuladas como ilustrativas. No son fotografías del local.
-- HTML, CSS y JavaScript sin dependencias de compilación.
-
-## Qué falta validar con Mood
-
-La búsqueda pública realizada el 29/11/2026 no permitió identificar con certeza una cuenta oficial, sitio o ficha de Maps de este local. El nombre y la ciudad provienen del pedido del usuario. La paleta borgoña, crema y café oscuro, los textos y el monograma son una propuesta creativa; no se presentan como identidad aprobada.
-
-Antes de ofrecerla como web oficial, pedir al negocio: logo y colores, fotos autorizadas, carta y precios vigentes, dirección, horarios, enlaces de contacto y aprobación de textos. La dirección y horarios no se inventaron en la demo. No se cargaron formularios, reservas, pedidos, pagos ni analítica.
-
-## Imágenes
-
-Generadas con la herramienta integrada `image_gen` para esta demo. Prompts resumidos:
-
-1. **Portada:** fotografía editorial realista de espresso en taza borgoña y pastelería sobre mesa de acero, interior cálido, espacio negativo para texto, sin logo ni personas.
-2. **Interior:** fotografía editorial realista de interior de cafetería conceptual con banqueta borgoña, madera, mesas metálicas y luz de tarde, sin logo ni personas.
-
-Se guardan en JPEG optimizado en `dist/assets/`. La imagen de portada tiene variante de 800 px para celular.
+Abrir `http://127.0.0.1:8765/` y `http://127.0.0.1:8765/carta.html`.
 
 ## Organización
 
-- `dist/index.html`: contenido y estructura semántica.
-- `dist/styles.css`: diseño responsive.
-- `dist/main.js`: cierre del menú móvil y explicación del contacto de muestra.
-- `dist/assets/`: imágenes y favicon.
-- `.openai/hosting.json`: configuración de publicación privada en Sites.
+- `dist/index.html`, `dist/home.css`: portada, secciones y destacados.
+- `dist/carta.html`, `dist/carta.css`, `dist/menu.js`: navegación, búsqueda y detalles de la carta.
+- `dist/menu-data.js`: única fuente local de nombres, descripciones y precios.
+- `dist/styles.css`, `dist/main.js`: diseño y comportamiento compartidos.
+- `dist/assets/`: logo, ícono y fotos del menú público; portada ilustrativa optimizada.
+- `.openai/hosting.json`: configuración de Sites.
+
+Sin dependencias de compilación. La carta y los destacados necesitan JavaScript; hay un enlace al menú original para el caso sin JavaScript. La propuesta se mantiene en acceso privado de su propietario.

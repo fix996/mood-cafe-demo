@@ -3,158 +3,142 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#2b1418" />
-    <meta name="description" content="Propuesta conceptual de sitio web para Mood, cafetería en Cruz del Eje. Una experiencia visual para presentar al equipo del local." />
-    <title>Mood — Una pausa para sentir</title>
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="assets/hero-1536.jpg" as="image" fetchpriority="high" />
+    <meta name="theme-color" content="#FEE8D4" />
+    <meta name="description" content="Mood: café de especialidad, croissants y baguettes en Cruz del Eje. Propuesta web privada con una carta integrada." />
+    <title>Mood — Café, croissant y baguette</title>
+    <link rel="icon" href="assets/mood-favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/hero-mood-v2-1536.jpg" as="image" fetchpriority="high" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&family=Encode+Sans+Semi+Condensed:wght@400;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="home.css" />
+    <script src="menu-data.js" defer></script>
+    <script src="main.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
-    <div class="demo-ribbon" role="note">Propuesta conceptual no oficial <span aria-hidden="true">·</span> Imágenes ilustrativas <span aria-hidden="true">·</span> Datos del local a confirmar</div>
-
+    <div class="concept-banner">Propuesta privada no oficial · Carta y horarios consultados el 29/11/2026</div>
     <header class="site-header">
-      <div class="header-inner">
-        <a class="wordmark" href="#inicio" aria-label="Mood, volver al inicio">mood<span class="wordmark-dot">.</span></a>
+      <div class="header-inner shell">
+        <a class="brand" href="index.html" aria-label="Mood, inicio"><img src="assets/mood-logo.svg" alt="Mood" width="4000" height="1472" /></a>
         <nav class="desktop-nav" aria-label="Navegación principal">
-          <a href="#esencia">Esencia</a>
-          <a href="#momentos">Momentos</a>
-          <a href="#espacio">El espacio</a>
-          <a href="#visita">Visita</a>
+          <a href="#experiencia">La experiencia</a>
+          <a href="#favoritos">Favoritos</a>
+          <a href="carta.html">La carta</a>
+          <a href="#visita">Visitanos</a>
         </nav>
-        <a class="header-link" href="#visita">Conocer Mood</a>
+        <a class="header-cta" href="carta.html">Explorar la carta</a>
         <details class="mobile-menu">
           <summary aria-label="Abrir menú"><span></span><span></span></summary>
           <nav aria-label="Navegación móvil">
-            <a href="#esencia">Esencia</a>
-            <a href="#momentos">Momentos</a>
-            <a href="#espacio">El espacio</a>
-            <a href="#visita">Visita</a>
+            <a href="#experiencia">La experiencia</a>
+            <a href="#favoritos">Favoritos</a>
+            <a href="carta.html">La carta</a>
+            <a href="#visita">Visitanos</a>
           </nav>
         </details>
       </div>
     </header>
 
     <main id="contenido">
-      <section class="hero" id="inicio" aria-labelledby="hero-title">
-        <div class="hero-image" role="img" aria-label="Imagen ilustrativa de un café y una pieza de pastelería sobre una mesa"></div>
-        <div class="hero-shade"></div>
-        <div class="hero-content wrap">
-          <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> CRUZ DEL EJE · CÓRDOBA</p>
-          <h1 id="hero-title">Hay pausas<br />que se sienten<br /><em>distinto.</em></h1>
-          <p class="hero-subtitle">Un café. Un momento. Otro mood.</p>
-          <a class="button button-light" href="#esencia">Descubrir la propuesta</a>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-photo" role="img" aria-label="Imagen ilustrativa de café y croissant en una mesa cálida"></div>
+        <div class="hero-gradient"></div>
+        <div class="hero-copy shell">
+          <p class="eyebrow hero-eyebrow">Mood · Cruz del Eje</p>
+          <h1 id="hero-title">Lo simple<br />tiene otro<br /><em>sabor.</em></h1>
+          <p class="hero-line">Café de especialidad, croissants y baguettes.</p>
+          <div class="hero-actions">
+            <a class="button button-cream" href="carta.html">Ver la carta completa</a>
+            <a class="underlined light" href="#experiencia">Descubrir Mood</a>
+          </div>
         </div>
-        <div class="hero-bottom wrap">
-          <span>Una idea de sitio para Mood</span>
-          <a href="#esencia">Deslizar para explorar</a>
+        <div class="hero-foot shell">
+          <span>Una nueva forma de disfrutar lo simple.</span>
+          <span>Imagen de portada ilustrativa</span>
         </div>
       </section>
 
-      <section class="intro section-pad" id="esencia" aria-labelledby="intro-title">
-        <div class="wrap intro-grid">
-          <div class="section-index"><span class="index-line"></span> 01 / LA ESENCIA</div>
+      <section class="intro section-space" id="experiencia" aria-labelledby="intro-title">
+        <div class="shell intro-layout">
+          <p class="section-kicker">01 / LA EXPERIENCIA</p>
           <div>
-            <p class="kicker">EL RITMO LO ELEGÍS VOS</p>
-            <h2 id="intro-title">Un momento simple.<br /><em>Una sensación que queda.</em></h2>
+            <h2 id="intro-title">Un buen café.<br /><em>Un buen momento.</em></h2>
             <div class="intro-bottom">
-              <p>La idea para Mood es una web que se sienta como entrar al café: cálida, cuidada y fácil de recorrer. Un espacio digital para descubrir su personalidad antes de llegar.</p>
-              <span class="asterisk" aria-hidden="true">✳</span>
+              <p>En Mood, la carta va del café de especialidad a los croissants, baguettes y pastelería. Esta propuesta reúne su identidad y su menú en un solo recorrido, fácil de explorar desde el celular o la computadora.</p>
+              <a class="underlined" href="carta.html">Encontrá algo para vos</a>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="moments section-pad" id="momentos" aria-labelledby="moments-title">
-        <div class="wrap">
-          <div class="section-top">
-            <div class="section-index section-index-light"><span class="index-line"></span> 02 / MOMENTOS</div>
-            <p class="small-note">TRES FORMAS DE HACER UNA PAUSA</p>
+      <section class="favorites section-space" id="favoritos" aria-labelledby="favorites-title">
+        <div class="shell">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">02 / DE LA CARTA</p>
+              <h2 id="favorites-title">Tres ganas de<br /><em>volver.</em></h2>
+            </div>
+            <p>Una pequeña selección del menú publicado por Mood. Para ver todas las opciones, abrí la carta completa.</p>
           </div>
-          <div class="moments-heading">
-            <h2 id="moments-title">Tu momento.<br /><em>Tu mood.</em></h2>
-            <p>Una propuesta de contenidos para mostrar la experiencia del lugar sin perder la sencillez.</p>
-          </div>
-          <div class="moment-list">
-            <article class="moment-row">
-              <span class="moment-number">01</span>
-              <h3>Para empezar</h3>
-              <p>Un comienzo tranquilo para el día.</p>
-              <span class="moment-symbol" aria-hidden="true">✺</span>
-            </article>
-            <article class="moment-row">
-              <span class="moment-number">02</span>
-              <h3>Para hacer una pausa</h3>
-              <p>Ese ratito que cambia el ritmo.</p>
-              <span class="moment-symbol" aria-hidden="true">◒</span>
-            </article>
-            <article class="moment-row">
-              <span class="moment-number">03</span>
-              <h3>Para quedarse</h3>
-              <p>Una mesa, una charla y tiempo.</p>
-              <span class="moment-symbol" aria-hidden="true">✳</span>
-            </article>
-          </div>
-          <p class="section-disclaimer">Estos textos son una propuesta editorial; no describen productos ni servicios confirmados del local.</p>
+          <div class="featured-grid" id="featured-grid" aria-live="polite"></div>
+          <noscript><p>Para recorrer los productos en esta demo, activá JavaScript. También podés consultar la <a href="https://menu-mood.vercel.app/" rel="noopener noreferrer" target="_blank">carta publicada por Mood</a>.</p></noscript>
+          <div class="center-action"><a class="button button-brown" href="carta.html">Explorar todos los productos</a></div>
         </div>
       </section>
 
-      <section class="space section-pad" id="espacio" aria-labelledby="space-title">
-        <div class="wrap space-grid">
-          <div class="space-image-wrap">
-            <img src="assets/interior-1066.jpg" alt="Imagen ilustrativa de un interior de cafetería moderno en tonos cálidos" width="1066" height="1400" loading="lazy" decoding="async" />
-            <span class="image-caption">Imagen conceptual, no fotografía de Mood</span>
-          </div>
-          <div class="space-copy">
-            <div class="section-index"><span class="index-line"></span> 03 / EL ESPACIO</div>
-            <p class="kicker">UNA IDENTIDAD PARA SENTIR</p>
-            <h2 id="space-title">Los detalles<br />hacen <em>el lugar.</em></h2>
-            <p>Texturas, luz y una paleta con carácter. Esta dirección visual busca traducir a la web la estética moderna que inspira Mood.</p>
-            <a class="text-link" href="#visita">Ver el cierre de la propuesta</a>
+      <section class="editorial" aria-label="Una pausa con Mood">
+        <div class="editorial-image">
+          <img src="assets/Brunch-Saludable.webp" width="1080" height="1350" loading="lazy" decoding="async" alt="Brunch saludable fotografiado en la carta pública de Mood" />
+        </div>
+        <div class="editorial-copy">
+          <span class="editorial-decoration" aria-hidden="true">m.</span>
+          <p class="section-kicker">PARA CADA MOMENTO</p>
+          <h2>Hay días de café.<br /><em>Y días de quedarte.</em></h2>
+          <p>La web acompaña esa elección: primero inspira, después deja encontrar la opción exacta en la carta, sin perder el camino a la dirección y el Instagram del local.</p>
+          <a class="underlined" href="carta.html?categoria=combos">Conocer los combos</a>
+        </div>
+      </section>
+
+      <section class="categories section-space" aria-labelledby="categories-title">
+        <div class="shell">
+          <p class="section-kicker">03 / ELEGÍ TU MOOD</p>
+          <h2 id="categories-title">Todo empieza<br /><em>con una elección.</em></h2>
+          <div class="category-grid">
+            <a class="category-card category-cafe" href="carta.html?categoria=cafe"><span>Cafetería</span><small>Clásicos, especiales e infusiones</small></a>
+            <a class="category-card category-frias" href="carta.html?categoria=frias"><span>Bebidas frías</span><small>Frappés, limonadas y licuados</small></a>
+            <a class="category-card category-pan" href="carta.html?categoria=pan"><span>Panadería</span><small>Medialunas, baguettes y tostados</small></a>
+            <a class="category-card category-dulces" href="carta.html?categoria=dulces"><span>Dulces</span><small>Croissants, cookies y postres</small></a>
+            <a class="category-card category-combos" href="carta.html?categoria=combos"><span>Combos</span><small>Para empezar o compartir</small></a>
           </div>
         </div>
       </section>
 
-      <section class="statement" aria-label="Frase de marca conceptual">
-        <div class="wrap statement-inner">
-          <span>MOOD IS A FEELING</span>
-          <p>El mejor plan a veces<br />es <em>hacer una pausa.</em></p>
-          <span>CRUZ DEL EJE · CÓRDOBA</span>
-        </div>
-      </section>
-
-      <section class="visit section-pad" id="visita" aria-labelledby="visit-title">
-        <div class="wrap visit-grid">
+      <section class="visit section-space" id="visita" aria-labelledby="visit-title">
+        <div class="shell visit-layout">
           <div>
-            <div class="section-index"><span class="index-line"></span> 04 / TU PRÓXIMA PAUSA</div>
+            <p class="section-kicker">04 / ENCONTRANOS</p>
             <h2 id="visit-title">Nos vemos<br /><em>en Mood.</em></h2>
+            <p class="visit-lead">Eva Perón 234 · Cruz del Eje, Córdoba</p>
           </div>
-          <div class="visit-details">
-            <p>Una página lista para convertirse en el punto de encuentro digital del café.</p>
-            <dl>
-              <div><dt>Ciudad</dt><dd>Cruz del Eje, Córdoba</dd></div>
-              <div><dt>Dirección y horarios</dt><dd>A confirmar con el local</dd></div>
-              <div><dt>Carta y contacto</dt><dd>A incorporar con información aprobada</dd></div>
-            </dl>
-            <button class="button button-dark" type="button" id="demo-contact">Contacto de ejemplo</button>
-            <p class="contact-note">Botón ilustrativo: no hay canal oficial conectado.</p>
+          <div class="visit-info">
+            <div class="visit-row"><span>Horario publicado</span><p>Lunes a sábados<br />8:00 a 13:00 · 17:30 a 22:30</p></div>
+            <div class="visit-row"><span>Instagram</span><p><a href="https://www.instagram.com/moodcafecde/" target="_blank" rel="noopener noreferrer">@moodcafecde</a></p></div>
+            <div class="visit-row"><span>Dirección</span><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Eva+Per%C3%B3n+234+Cruz+del+Eje+C%C3%B3rdoba" target="_blank" rel="noopener noreferrer">Buscar Eva Perón 234 en Maps</a></p></div>
+            <p class="visit-caveat">Horarios, precios y disponibilidad pueden cambiar. Confirmalos con Mood antes de ir.</p>
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="footer">
-      <div class="wrap footer-grid">
-        <a class="wordmark footer-wordmark" href="#inicio" aria-label="Mood, volver al inicio">mood<span class="wordmark-dot">.</span></a>
-        <p>Una pausa para sentir.</p>
-        <a href="#inicio">Volver arriba</a>
+    <footer class="site-footer">
+      <div class="shell footer-main">
+        <a class="footer-brand" href="index.html" aria-label="Mood, volver al inicio"><img src="assets/mood-logo.svg" alt="Mood" width="4000" height="1472" loading="lazy" /></a>
+        <p>Café · Croissant · Baguette<br />Cruz del Eje, Córdoba.</p>
+        <div class="footer-links"><a href="carta.html">La carta</a><a href="#visita">Visitanos</a><a href="https://www.instagram.com/moodcafecde/" target="_blank" rel="noopener noreferrer">Instagram</a></div>
       </div>
-      <div class="wrap footer-bottom">
-        <span>Propuesta conceptual no oficial para Mood · 2026</span>
-        <span>Imágenes generadas para esta presentación</span>
-      </div>
+      <div class="shell footer-note"><span>Propuesta privada no oficial para Mood.</span><span>Logo y fotos de productos: menú público de Mood. Portada: imagen ilustrativa.</span></div>
     </footer>
-    <script src="main.js" defer></script>
   </body>
 </html>
