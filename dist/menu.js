@@ -1,44 +1,37 @@
-const categories = MOOD_MENU.categories;
-const tabs = document.querySelector('#category-tabs');
-const results = document.querySelector('#menu-results');
-const search = document.querySelector('#menu-search');
-const clear = document.querySelector('#clear-search');
-const empty = document.querySelector('#empty-state');
+const selection = MOOD_MENU.categories.flatMap(category =>
+  category.subs.flatMap(section => section.items.map(product => ({ category, section, product })))
+);
+const grid = document.querySelector('#menu-results');
 const dialog = document.querySelector('#product-dialog');
-const photos = new Set(['Baguette-Mood', 'Brunch-Saludable', 'Cafe-capuchino', 'Cookie-redvelvet', 'Croissant-frutosrojos', 'Limonada-frutos-rojos']);
-const money = value => typeof value === 'number' ? new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 }).format(value) : value;
-const normalize = value => (value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-const initial = new URLSearchParams(location.search).get('categoria');
-let active = categories.some(category => category.id === initial) ? initial : 'cafe';
+const money = value => typeof value === 'number'
+  ? new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 }).format(value)
+  : value;
 let lastFocus;
 
-function priceText(product) {
-  if (product.s?.length) return `Desde ${money(product.s[0][1])}`;
-  return product.p ? money(product.p) : 'Consultar';
+function photoPath(product) {
+  return `assets/${product.ph.replace(/\.png$/i, '.webp')}`;
 }
 
-function openProduct(product, section, category, trigger) {
+function priceText(product) {
+  return product.s?.length ? `Desde ${money(product.s[0][1])}` : product.p ? money(product.p) : 'Consultar';
+}
+
+function openProduct(category, section, product, trigger) {
   lastFocus = trigger;
+  const image = document.querySelector('#dialog-image');
+  image.src = photoPath(product);
+  image.alt = `${product.n}, foto publicada en el menú de Mood`;
   document.querySelector('#dialog-section').textContent = `${category.label} / ${section.t}`;
   document.querySelector('#dialog-title').textContent = product.n;
-  const description = document.querySelector('#dialog-description');
-  description.textContent = product.d || 'Consultá en el local por los detalles de esta opción.';
-  const imageWrap = document.querySelector('#dialog-image-wrap');
-  const photoName = product.ph?.replace(/\.png$/i, '');
-  imageWrap.hidden = !photos.has(photoName);
-  if (!imageWrap.hidden) {
-    const image = document.querySelector('#dialog-image');
-    image.src = `assets/${photoName}.webp`;
-    image.alt = `${product.n}, foto publicada en la carta de Mood`;
-  }
+  document.querySelector('#dialog-description').textContent = product.d || 'Consultá en el local por los detalles de esta opción.';
   const prices = document.querySelector('#dialog-prices');
   prices.replaceChildren();
   if (product.s?.length) {
     product.s.forEach(([size, price]) => {
       const row = document.createElement('div');
       const label = document.createElement('span');
-      label.textContent = `Tamaño ${size}`;
       const value = document.createElement('strong');
+      label.textContent = `Tamaño ${size}`;
       value.textContent = money(price);
       row.append(label, value);
       prices.append(row);
@@ -51,91 +44,50 @@ function openProduct(product, section, category, trigger) {
   dialog.showModal();
 }
 
-function productCard(product, section, category) {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'product-card';
-  const text = document.createElement('span');
-  text.className = 'product-text';
+selection.forEach(({ category, section, product }, index) => {
+  const card = document.createElement('button');
+  card.type = 'button';
+  card.className = 'product-card';
+  card.id = category.id;
+  card.setAttribute('aria-label', `Ver detalle de ${product.n}, ${category.label}`);
+
+  const imageWrap = document.createElement('span');
+  imageWrap.className = 'product-image-wrap';
+  const image = document.createElement('img');
+  image.src = photoPath(product);
+  image.alt = `${product.n}, foto publicada en el menú de Mood`;
+  image.loading = index === 0 ? 'eager' : 'lazy';
+  image.decoding = 'async';
+  imageWrap.append(image);
+
+  const copy = document.createElement('span');
+  copy.className = 'product-copy';
+  const label = document.createElement('span');
+  label.className = 'product-eyebrow';
+  label.textContent = `${String(index + 1).padStart(2, '0')} / ${category.label} · ${section.t}`;
   const name = document.createElement('strong');
+  name.className = 'product-name';
   name.textContent = product.n;
-  text.append(name);
-  if (product.d) {
-    const description = document.createElement('span');
-    description.className = 'product-description';
-    description.textContent = product.d;
-    text.append(description);
-  }
+  const description = document.createElement('span');
+  description.className = 'product-description';
+  description.textContent = product.d || 'Un favorito de la carta de Mood.';
+  const footer = document.createElement('span');
+  footer.className = 'product-footer';
   const price = document.createElement('span');
   price.className = 'product-price';
   price.textContent = priceText(product);
-  button.append(text, price);
-  button.addEventListener('click', () => openProduct(product, section, category, button));
-  return button;
-}
-
-function renderTabs() {
-  tabs.replaceChildren();
-  categories.forEach(category => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'category-tab';
-    button.textContent = category.label;
-    button.dataset.category = category.id;
-    button.style.setProperty('--tab-color', category.bg);
-    button.setAttribute('aria-pressed', String(category.id === active && !search.value.trim()));
-    button.addEventListener('click', () => {
-      active = category.id;
-      search.value = '';
-      history.replaceState(null, '', `?categoria=${encodeURIComponent(active)}`);
-      render();
-    });
-    tabs.append(button);
-  });
-}
-
-function render() {
-  const query = normalize(search.value.trim());
-  const selected = query ? categories : categories.filter(category => category.id === active);
-  document.querySelector('#result-title').textContent = query ? 'Resultados de búsqueda' : selected[0].label;
-  clear.hidden = !query;
-  results.replaceChildren();
-  let count = 0;
-  selected.forEach(category => {
-    category.subs.forEach(section => {
-      const products = section.items.filter(product => !query || normalize(`${product.n} ${product.d} ${section.t} ${category.label}`).includes(query));
-      if (!products.length) return;
-      count += products.length;
-      const group = document.createElement('section');
-      group.className = 'menu-group';
-      const header = document.createElement('div');
-      header.className = 'menu-group-heading';
-      const title = document.createElement('h3');
-      title.textContent = section.t;
-      const subtitle = document.createElement('span');
-      subtitle.textContent = query ? category.label : section.note || '';
-      header.append(title, subtitle);
-      const grid = document.createElement('div');
-      grid.className = 'product-grid';
-      products.forEach(product => grid.append(productCard(product, section, category)));
-      group.append(header, grid);
-      results.append(group);
-    });
-  });
-  document.querySelector('#result-count').textContent = `${count} ${count === 1 ? 'opción' : 'opciones'}`;
-  empty.hidden = count !== 0;
-  renderTabs();
-}
-
-search.addEventListener('input', render);
-clear.addEventListener('click', () => { search.value = ''; search.focus(); render(); });
-document.querySelector('#reset-search').addEventListener('click', () => {
-  search.value = '';
-  active = 'cafe';
-  history.replaceState(null, '', '?categoria=cafe');
-  render();
-  document.querySelector('.category-tab').focus();
+  const more = document.createElement('span');
+  more.className = 'product-more';
+  more.textContent = 'Ver detalle';
+  footer.append(price, more);
+  copy.append(label, name, description, footer);
+  card.append(imageWrap, copy);
+  card.addEventListener('click', () => openProduct(category, section, product, card));
+  grid.append(card);
 });
+
 document.querySelector('#dialog-close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('close', () => lastFocus?.focus());
-render();
+if (location.hash) {
+  requestAnimationFrame(() => document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView());
+}

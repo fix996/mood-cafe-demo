@@ -4,12 +4,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#FEE8D4" />
-    <meta name="description" content="Explorá la carta de Mood por categoría o buscá tu próximo café, croissant o baguette. Propuesta web privada basada en el menú público." />
-    <title>La carta — Mood</title>
+    <meta name="description" content="Cinco favoritos con fotos de la carta de Mood. Propuesta web privada y no oficial para la cafetería de Cruz del Eje." />
+    <title>Una selección de Mood — Café, croissant y baguette</title>
     <link rel="icon" href="assets/mood-favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&family=Encode+Sans+Semi+Condensed:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="carta.css" />
     <script src="menu-data.js" defer></script>
@@ -42,49 +42,41 @@
     </header>
 
     <main id="contenido">
-      <section class="menu-hero">
+      <section class="menu-hero" aria-labelledby="menu-hero-title">
         <div class="shell menu-hero-layout">
-          <div>
-            <p class="section-kicker">LA CARTA DE MOOD</p>
-            <h1>Elegí lo que<br /><em>te hace bien.</em></h1>
-            <p>Café, bebidas frías, panadería, dulces y combos. Todo en un mismo lugar para encontrarlo rápido.</p>
+          <div class="menu-hero-copy">
+            <p class="section-kicker">UNA SELECCIÓN DE MOOD / 01—05</p>
+            <h1 id="menu-hero-title">El gusto de<br /><em>quedarse un rato.</em></h1>
+            <p>Una pequeña muestra de la carta. Cinco formas de empezar una pausa, cada una con una foto publicada por Mood.</p>
+            <a class="underlined light" href="#seleccion">Descubrir la selección</a>
           </div>
-          <div class="menu-hero-art" aria-hidden="true"><span>m.</span></div>
+          <figure class="menu-hero-photo">
+            <img src="assets/Cafe-capuchino.webp" alt="Café capuchino fotografiado por Mood" width="800" height="800" fetchpriority="high" />
+            <figcaption>01 / CAFÉ CAPUCHINO</figcaption>
+          </figure>
         </div>
       </section>
 
-      <section class="menu-browser shell" aria-label="Explorar la carta">
-        <div class="menu-tools">
-          <div class="menu-search-wrap">
-            <label for="menu-search">Buscá en toda la carta</label>
-            <div class="search-field">
-              <input id="menu-search" type="search" placeholder="Por ejemplo, croissant o pistacho" autocomplete="off" />
-              <button type="button" id="clear-search" aria-label="Borrar búsqueda" hidden>Limpiar</button>
-            </div>
+      <section class="menu-selection shell" id="seleccion" aria-labelledby="selection-title">
+        <div class="selection-intro">
+          <div>
+            <p class="section-kicker">HECHO PARA ELEGIR DESPACIO</p>
+            <h2 id="selection-title">Cinco favoritos.<br /><em>Un mismo Mood.</em></h2>
           </div>
-          <p class="price-note">Precios publicados por Mood el 29/11/2026. Confirmá valores y disponibilidad en el local.</p>
+          <p>Del primer café al último bocado: esta es una selección visual para mostrar cómo podría sentirse una carta completa. Tocá cada producto para ver su detalle.</p>
         </div>
-        <div class="category-tabs" id="category-tabs" role="group" aria-label="Filtrar por categoría"></div>
-        <div class="menu-result-heading">
-          <div><p class="section-kicker">ENCONTRÁ TU MOOD</p><h2 id="result-title">Cafetería</h2></div>
-          <p id="result-count" aria-live="polite"></p>
-        </div>
-        <div id="menu-results" class="menu-results"></div>
-        <div id="empty-state" class="empty-state" hidden>
-          <h3>No encontramos esa opción.</h3>
-          <p>Probá con otra palabra o elegí una categoría.</p>
-          <button type="button" class="button button-brown" id="reset-search">Ver cafetería</button>
-        </div>
-        <div class="source-note">
-          <p>Esta carta es una transcripción de la publicada por Mood. Para consultar cambios recientes, mirá su menú original.</p>
-          <a class="underlined" href="https://menu-mood.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir menú publicado por Mood</a>
+        <div id="menu-results" class="selection-grid" aria-label="Cinco productos destacados"></div>
+        <noscript><p>Esta selección visual requiere JavaScript. Consultá la <a href="https://menu-mood.vercel.app/" target="_blank" rel="noopener noreferrer">carta original de Mood</a>.</p></noscript>
+        <div class="selection-end">
+          <p>Esta demo muestra solo cinco productos con foto. Para conocer toda la carta y confirmar precios o disponibilidad, visitá el menú publicado por Mood.</p>
+          <a class="button button-brown" href="https://menu-mood.vercel.app/" target="_blank" rel="noopener noreferrer">Ver la carta completa de Mood</a>
         </div>
       </section>
     </main>
 
     <dialog id="product-dialog" class="product-dialog" aria-labelledby="dialog-title">
       <button type="button" class="dialog-close" id="dialog-close" aria-label="Cerrar detalle">×</button>
-      <div id="dialog-image-wrap" class="dialog-image-wrap" hidden><img id="dialog-image" alt="" /></div>
+      <div id="dialog-image-wrap" class="dialog-image-wrap"><img id="dialog-image" alt="" /></div>
       <div class="dialog-body">
         <p class="section-kicker" id="dialog-section"></p>
         <h2 id="dialog-title"></h2>

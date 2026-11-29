@@ -10,7 +10,7 @@
   --rust: #7a3c2d;
   --olive: #878364;
   --line: rgba(90, 51, 26, .22);
-  font-family: "Encode Sans Semi Condensed", Arial, sans-serif;
+  font-family: "DM Sans", Arial, sans-serif;
   font-size: 16px;
   scroll-behavior: smooth;
 }
@@ -35,24 +35,24 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
 .brand { display: inline-flex; width: 8.7rem; align-items: center; }
 .brand img { width: 100%; height: auto; }
 .desktop-nav { display: flex; align-items: center; gap: clamp(1.5rem, 2.2vw, 2.6rem); }
-.desktop-nav a, .header-cta { font-family: Antonio, Impact, sans-serif; font-size: .95rem; letter-spacing: .06em; text-transform: uppercase; }
+.desktop-nav a, .header-cta { font-family: "DM Sans", Arial, sans-serif; font-size: .875rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .desktop-nav a { position: relative; padding-block: .35rem; }
 .desktop-nav a::after { content: ""; position: absolute; right: 0; bottom: 0; left: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .18s ease; }
 .desktop-nav a:hover::after, .desktop-nav a[aria-current]::after { transform: scaleX(1); }
 .header-cta { justify-self: end; display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .55rem 1rem; border: 1px solid var(--brown); transition: background .2s ease, color .2s ease; }
 .header-cta:hover { background: var(--brown); color: var(--paper); }
 .mobile-menu { display: none; }
-.section-kicker, .eyebrow { margin: 0; font-family: Antonio, Impact, sans-serif; font-size: .88rem; letter-spacing: .18em; text-transform: uppercase; }
+.section-kicker, .eyebrow { margin: 0; font-family: "DM Sans", Arial, sans-serif; font-size: .76rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
 h1, h2, h3, p { margin-top: 0; }
-h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -.066em; }
+h1, h2 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; letter-spacing: -.045em; }
 h1 em, h2 em { font-weight: 400; }
-.button { display: inline-flex; align-items: center; justify-content: center; min-height: 3.4rem; padding: .8rem 1.35rem; border: 1px solid transparent; border-radius: 0; font-family: Antonio, Impact, sans-serif; font-size: 1rem; letter-spacing: .08em; text-transform: uppercase; transition: background .2s ease, color .2s ease, transform .2s ease; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 3.4rem; padding: .8rem 1.35rem; border: 1px solid transparent; border-radius: 0; font-family: "DM Sans", Arial, sans-serif; font-size: .875rem; font-weight: 700; letter-spacing: .1em; text-align: center; text-transform: uppercase; transition: background .2s ease, color .2s ease, transform .2s ease; }
 .button:hover { transform: translateY(-2px); }
 .button-cream { background: var(--cream); color: var(--brown); }
 .button-cream:hover { background: white; }
 .button-brown { background: var(--brown); color: var(--paper); }
 .button-brown:hover { background: var(--brown-deep); }
-.underlined { display: inline-block; width: fit-content; padding-bottom: .4rem; border-bottom: 1px solid currentColor; font-family: Antonio, Impact, sans-serif; font-size: 1rem; letter-spacing: .08em; text-transform: uppercase; }
+.underlined { display: inline-block; width: fit-content; padding-bottom: .4rem; border-bottom: 1px solid currentColor; font-family: "DM Sans", Arial, sans-serif; font-size: .875rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .underlined.light { color: var(--paper); }
 .underlined:hover { opacity: .7; }
 .section-space { padding-block: clamp(5.5rem, 9vw, 9rem); }
@@ -61,7 +61,7 @@ h1 em, h2 em { font-weight: 400; }
 .footer-brand { display: block; width: 13rem; }
 .footer-brand img { width: 100%; height: auto; }
 .footer-main p { margin: 0; font-size: 1.05rem; line-height: 1.55; }
-.footer-links { display: grid; gap: .7rem; font-family: Antonio, Impact, sans-serif; font-size: 1rem; letter-spacing: .08em; text-transform: uppercase; }
+.footer-links { display: grid; gap: .7rem; font-family: "DM Sans", Arial, sans-serif; font-size: .79rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .footer-links a:hover { text-decoration: underline; text-underline-offset: .25rem; }
 .footer-note { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1.25rem 2rem; border-top: 1px solid var(--line); font-size: .75rem; line-height: 1.5; }
 
@@ -73,7 +73,7 @@ h1 em, h2 em { font-weight: 400; }
   .mobile-menu summary::-webkit-details-marker { display: none; }
   .mobile-menu summary span { width: 1.5rem; height: 2px; background: var(--brown); }
   .mobile-menu nav { position: absolute; top: 3.3rem; right: 0; width: min(19rem, calc(100vw - 2rem)); padding: .6rem 1.2rem; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 1rem 2.2rem rgba(52, 32, 19, .16); }
-  .mobile-menu nav a { display: block; padding: .9rem .2rem; border-bottom: 1px solid var(--line); font-family: Antonio, Impact, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+  .mobile-menu nav a { display: block; padding: .9rem .2rem; border-bottom: 1px solid var(--line); font-family: "DM Sans", Arial, sans-serif; font-size: .83rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
   .mobile-menu nav a:last-child { border-bottom: 0; }
   .footer-main { grid-template-columns: 1fr 1fr; }
   .footer-links { grid-column: 2; grid-row: 1 / span 2; }
