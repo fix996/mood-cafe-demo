@@ -26,7 +26,8 @@
 .section-heading > p { max-width: 19rem; margin: 0; color: #76543e; font-size: 1rem; line-height: 1.6; }
 .featured-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
 .featured-card { min-width: 0; background: var(--cream); }
-.featured-card img { width: 100%; height: auto; aspect-ratio: 4 / 4.45; object-fit: cover; }
+.featured-card img { width: 100%; height: auto; aspect-ratio: 4 / 4.45; padding: 1.5rem; background: var(--cream); object-fit: contain; }
+.featured-card:nth-child(n+2) img { padding: .35rem; }
 .featured-copy { display: grid; grid-template-columns: 1fr auto; gap: 1rem; padding: 1.45rem 1.25rem 1.65rem; }
 .featured-copy .section-kicker { grid-column: 1 / -1; color: var(--terracotta); font-size: .75rem; }
 .featured-copy h3 { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(1.9rem, 2.7vw, 2.8rem); font-weight: 500; letter-spacing: -.04em; line-height: .98; }
@@ -35,8 +36,8 @@
 .center-action { display: flex; justify-content: center; margin-top: 3rem; }
 
 .editorial { display: grid; grid-template-columns: 1fr 1fr; min-height: 680px; background: var(--sun); }
-.editorial-image { min-height: 680px; }
-.editorial-image img { width: 100%; height: 100%; object-fit: cover; object-position: center 46%; }
+.editorial-image { display: grid; min-height: 680px; place-items: center; padding: clamp(2rem, 5vw, 5rem); background: var(--cream); }
+.editorial-image img { width: 100%; height: 100%; max-height: 650px; object-fit: contain; }
 .editorial-copy { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(3rem, 7vw, 8rem); overflow: hidden; }
 .editorial-decoration { position: absolute; top: -.19em; right: -.14em; color: rgba(90,51,26,.08); font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(14rem, 32vw, 33rem); font-weight: 600; letter-spacing: -.1em; pointer-events: none; }
 .editorial-copy > *:not(.editorial-decoration) { position: relative; }
@@ -101,7 +102,7 @@
   .featured-card img { aspect-ratio: 4 / 3.2; }
   .featured-copy p:last-child { min-height: 0; }
   .editorial { grid-template-columns: 1fr; }
-  .editorial-image { min-height: 0; }
+  .editorial-image { min-height: 0; padding: .25rem; }
   .editorial-image img { aspect-ratio: 4 / 3; }
   .editorial-copy { min-height: 33rem; padding: 3.5rem 1.25rem; }
   .editorial-copy h2 { font-size: clamp(3.8rem, 12vw, 5rem); }

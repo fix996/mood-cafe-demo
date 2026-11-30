@@ -8,7 +8,7 @@ Se consultaron el 29/11/2026 el [menú público de Mood](https://menu-mood.verce
 
 La selección local contiene **cinco productos con foto**, uno por categoría, tomados del menú público y guardados en `dist/menu-data.js`. La demo enlaza al menú original para ver la carta completa. Los precios son una **captura fechada**, no datos sincronizados: revisar con Mood antes de mostrarla como web oficial. La dirección y los horarios también se tomaron del menú público. El botón de Maps abre una búsqueda de la dirección, no una ficha verificada.
 
-El logo, el ícono y cinco fotos de productos proceden del menú público. La imagen de portada fue creada para esta presentación y está rotulada como ilustrativa. Se necesita autorización del negocio para usar sus materiales y aprobación de textos, precios y horarios antes de publicar una web oficial.
+El logo y el ícono proceden del menú público. Las cinco imágenes de productos son **recortes editados con IA a partir de sus fotos**, con fondo transparente y variantes WebP optimizadas; no se presentan como fotografías sin alterar. Las originales se conservan en el historial Git anterior a esta edición. La imagen de portada fue creada para esta presentación y está rotulada como ilustrativa. Se necesita autorización del negocio para usar sus materiales y aprobación de imágenes, textos, precios y horarios antes de publicar una web oficial.
 
 ## Ver localmente
 
@@ -24,7 +24,7 @@ Abrir `http://127.0.0.1:8765/` y `http://127.0.0.1:8765/carta.html`.
 - `dist/carta.html`, `dist/carta.css`, `dist/menu.js`: selección fotográfica y detalles de los cinco productos.
 - `dist/menu-data.js`: única fuente local de nombres, descripciones y precios.
 - `dist/styles.css`, `dist/main.js`: diseño y comportamiento compartidos.
-- `dist/assets/`: logo, ícono y fotos del menú público; portada ilustrativa optimizada.
+- `dist/assets/`: logo, ícono, recortes transparentes optimizados y portada ilustrativa.
 - `.openai/hosting.json`: configuración de Sites.
 
 La tipografía editorial combina Cormorant Garamond y DM Sans. Sin dependencias de compilación. La selección y los destacados necesitan JavaScript; hay un enlace al menú original para el caso sin JavaScript. La propuesta se mantiene en acceso privado de su propietario.

@@ -9,21 +9,28 @@ const money = value => typeof value === 'number'
 let lastFocus;
 
 function photoPath(product) {
-  return `assets/${product.ph.replace(/\.png$/i, '.webp')}`;
+  return `assets/${product.ph.replace(/\.png$/i, '-cutout.webp')}`;
 }
 
 function priceText(product) {
   return product.s?.length ? `Desde ${money(product.s[0][1])}` : product.p ? money(product.p) : 'Consultar';
 }
 
+function descriptionText(category, product) {
+  if (product.d) return product.d;
+  return category.id === 'frias'
+    ? 'Limonada especial de frutos rojos y del bosque.'
+    : 'Croissant dulce con crema texturizada y frutos del bosque.';
+}
+
 function openProduct(category, section, product, trigger) {
   lastFocus = trigger;
   const image = document.querySelector('#dialog-image');
   image.src = photoPath(product);
-  image.alt = `${product.n}, foto publicada en el menú de Mood`;
+  image.alt = `${product.n}, recorte editado de la foto publicada por Mood`;
   document.querySelector('#dialog-section').textContent = `${category.label} / ${section.t}`;
   document.querySelector('#dialog-title').textContent = product.n;
-  document.querySelector('#dialog-description').textContent = product.d || 'Consultá en el local por los detalles de esta opción.';
+  document.querySelector('#dialog-description').textContent = descriptionText(category, product);
   const prices = document.querySelector('#dialog-prices');
   prices.replaceChildren();
   if (product.s?.length) {
@@ -51,17 +58,8 @@ selection.forEach(({ category, section, product }, index) => {
   card.id = category.id;
   card.setAttribute('aria-label', `Ver detalle de ${product.n}, ${category.label}`);
 
-  const imageWrap = document.createElement('span');
-  imageWrap.className = 'product-image-wrap';
-  const image = document.createElement('img');
-  image.src = photoPath(product);
-  image.alt = `${product.n}, foto publicada en el menú de Mood`;
-  image.loading = index === 0 ? 'eager' : 'lazy';
-  image.decoding = 'async';
-  imageWrap.append(image);
-
-  const copy = document.createElement('span');
-  copy.className = 'product-copy';
+  const top = document.createElement('span');
+  top.className = 'product-top';
   const label = document.createElement('span');
   label.className = 'product-eyebrow';
   label.textContent = `${String(index + 1).padStart(2, '0')} / ${category.label} · ${section.t}`;
@@ -70,7 +68,18 @@ selection.forEach(({ category, section, product }, index) => {
   name.textContent = product.n;
   const description = document.createElement('span');
   description.className = 'product-description';
-  description.textContent = product.d || 'Un favorito de la carta de Mood.';
+  description.textContent = descriptionText(category, product);
+  top.append(label, name, description);
+
+  const imageWrap = document.createElement('span');
+  imageWrap.className = 'product-image-wrap';
+  const image = document.createElement('img');
+  image.src = photoPath(product);
+  image.alt = `${product.n}, recorte editado de la foto publicada por Mood`;
+  image.loading = index === 0 ? 'eager' : 'lazy';
+  image.decoding = 'async';
+  imageWrap.append(image);
+
   const footer = document.createElement('span');
   footer.className = 'product-footer';
   const price = document.createElement('span');
@@ -80,8 +89,7 @@ selection.forEach(({ category, section, product }, index) => {
   more.className = 'product-more';
   more.textContent = 'Ver detalle';
   footer.append(price, more);
-  copy.append(label, name, description, footer);
-  card.append(imageWrap, copy);
+  card.append(top, imageWrap, footer);
   card.addEventListener('click', () => openProduct(category, section, product, card));
   grid.append(card);
 });
