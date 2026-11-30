@@ -27,4 +27,4 @@ Abrir `http://127.0.0.1:8765/` y `http://127.0.0.1:8765/carta.html`.
 - `dist/assets/`: logo, ícono, recortes transparentes optimizados y portada ilustrativa.
 - `.openai/hosting.json`: configuración de Sites.
 
-La tipografía editorial combina Cormorant Garamond y DM Sans. Sin dependencias de compilación. La selección y los destacados necesitan JavaScript; hay un enlace al menú original para el caso sin JavaScript. La propuesta se mantiene en acceso privado de su propietario.
+La portada combina Cormorant Garamond y DM Sans. La carta usa Manrope para una lectura más limpia y una jerarquía más sobria. Sin dependencias de compilación. La selección y los destacados necesitan JavaScript; hay un enlace al menú original para el caso sin JavaScript. La propuesta se mantiene en acceso privado de su propietario.
