@@ -28,7 +28,9 @@ function openProduct(category, section, product, trigger) {
   const image = document.querySelector('#dialog-image');
   image.src = photoPath(product);
   image.alt = `${product.n}, recorte editado de la foto publicada por Mood`;
-  document.querySelector('#dialog-section').textContent = `${category.label} / ${section.t}`;
+  document.querySelector('#dialog-section').textContent = category.label.toLowerCase() === section.t.toLowerCase()
+    ? category.label
+    : `${category.label} · ${section.t}`;
   document.querySelector('#dialog-title').textContent = product.n;
   document.querySelector('#dialog-description').textContent = descriptionText(category, product);
   const prices = document.querySelector('#dialog-prices');
@@ -62,7 +64,9 @@ selection.forEach(({ category, section, product }, index) => {
   top.className = 'product-top';
   const label = document.createElement('span');
   label.className = 'product-eyebrow';
-  label.textContent = `${String(index + 1).padStart(2, '0')} / ${category.label} · ${section.t}`;
+  label.textContent = category.label.toLowerCase() === section.t.toLowerCase()
+    ? category.label
+    : `${category.label} · ${section.t}`;
   const name = document.createElement('strong');
   name.className = 'product-name';
   name.textContent = product.n;
