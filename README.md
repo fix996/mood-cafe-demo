@@ -1,4 +1,4 @@
-# Mood — propuesta web privada
+# Mood — propuesta web no oficial
 
 Propuesta conceptual no oficial para Mood, cafetería de especialidad en Cruz del Eje. La web une una portada editorial con una selección visual de cinco productos. No recibe pedidos, reservas, pagos ni datos personales.
 
@@ -27,4 +27,8 @@ Abrir `http://127.0.0.1:8765/` y `http://127.0.0.1:8765/carta.html`.
 - `dist/assets/`: logo, ícono, recortes transparentes optimizados y portada ilustrativa.
 - `.openai/hosting.json`: configuración de Sites.
 
-La portada combina Cormorant Garamond y DM Sans. La carta usa Manrope para una lectura más limpia y una jerarquía más sobria. Sin dependencias de compilación. La selección y los destacados necesitan JavaScript; hay un enlace al menú original para el caso sin JavaScript. La propuesta se mantiene en acceso privado de su propietario.
+La portada combina Cormorant Garamond y DM Sans. La carta usa Manrope para una lectura más limpia y una jerarquía más sobria. Sin dependencias de compilación. La selección y los destacados necesitan JavaScript; hay un enlace al menú original para el caso sin JavaScript.
+
+## Demo pública
+
+[Ver la propuesta en GitHub Pages](https://fix996.github.io/mood-cafe-demo/). Es una demo no oficial; los materiales, precios y horarios requieren aprobación de Mood antes de usarla como su web oficial.
